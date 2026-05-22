@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주말 출근 잔혹사 | Weekend Overtime Rage Zone</title>
+    <meta name="description" content="남들은 쉬는 황금 연휴, 나만 출근한 억울함을 달래줄 분노 해소 및 샷건 연타 테라피 웹사이트">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=Outfit:wght@300;400;600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Glitch Effect Overlay -->
+    <div class="glitch-overlay" id="glitchOverlay"></div>
+    <div class="rage-vignette" id="rageVignette"></div>
+
+    <div class="container">
+        <!-- HEADER: Brand & Real-time Sarcastic Counters -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="status-badge pulse">EMERGENCY OVERTIME</span>
+                <h1 class="glitch-text" data-text="주말 출근 잔혹사">주말 출근 잔혹사</h1>
+                <p class="subtitle">남들 쉴 때 일하는 직장인을 위한 분노 해소 구역</p>
+            </div>
+            
+            <div class="stats-panel">
+                <div class="stat-card" id="holidayCountdownCard">
+                    <span class="stat-label">남들의 연휴 종료까지</span>
+                    <span class="stat-value text-neon-blue" id="holidayCountdown">00:00:00:00</span>
+                    <span class="stat-sub">부럽다... 진짜 좋겠다...</span>
+                </div>
+                <div class="stat-card" id="workDurationCard">
+                    <span class="stat-label">나의 주말 강제 노동 시간</span>
+                    <span class="stat-value text-neon-red" id="workDuration">00:00:00</span>
+                    <span class="stat-sub">시간이 멈춘 것 같다</span>
+                </div>
+                <div class="stat-card" id="tearsCard">
+                    <span class="stat-label">흘린 눈물 총량</span>
+                    <span class="stat-value text-neon-yellow" id="tearsCounter">0 방울</span>
+                    <span class="stat-sub">수분 부족 경고</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="main-content">
+            <!-- Left Column: Audio Therapy Soundboard -->
+            <section class="card glass-card" id="soundboardSection">
+                <div class="card-header">
+                    <div class="card-icon">🔊</div>
+                    <h2>스트레스 사운드 테라피</h2>
+                </div>
+                <p class="card-desc">Web Audio API로 직접 합성한 소리입니다. 마음껏 누르며 고막으로 분노를 삭이세요.</p>
+                
+                <div class="sound-grid">
+                    <button class="sound-btn" id="btnSlack" data-sound="slack">
+                        <div class="btn-glow"></div>
+                        <span class="btn-icon">💬</span>
+                        <span class="btn-name">슬랙 알림음 (PTSD)</span>
+                        <span class="btn-desc">소름 돋는 그 알림 소리</span>
+                    </button>
+                    <button class="sound-btn" id="btnShotgun" data-sound="shotgun">
+                        <div class="btn-glow"></div>
+                        <span class="btn-icon">💥</span>
+                        <span class="btn-name">책상 샷건 (쾅!)</span>
+                        <span class="btn-desc">시원한 책상 타격음</span>
+                    </button>
+                    <button class="sound-btn" id="btnSigh" data-sound="sigh">
+                        <div class="btn-glow"></div>
+                        <span class="btn-icon">😮‍💨</span>
+                        <span class="btn-name">심연의 한숨</span>
+                        <span class="btn-desc">땅꺼지는 깊은 한숨</span>
+                    </button>
+                    <button class="sound-btn" id="btnGlass" data-sound="glass">
+                        <div class="btn-glow"></div>
+                        <span class="btn-icon">💎</span>
+                        <span class="btn-name">모니터 파괴 (쨍그랑)</span>
+                        <span class="btn-desc">주먹으로 부순 액정 소리</span>
+                    </button>
+                    <button class="sound-btn" id="btnScream" data-sound="scream">
+                        <div class="btn-glow"></div>
+                        <span class="btn-icon">😱</span>
+                        <span class="btn-name">무음의 비명</span>
+                        <span class="btn-desc">입을 막고 지르는 음파</span>
+                    </button>
+                    <button class="sound-btn" id="btnBlockBoss" data-sound="blockBoss">
+                        <div class="btn-glow"></div>
+                        <span class="btn-icon">🔇</span>
+                        <span class="btn-name">부장님 잔소리 차단</span>
+                        <span class="btn-desc">화이트 노이즈 차단막</span>
+                    </button>
+                </div>
+
+                <div class="ambient-control">
+                    <div class="ambient-header">
+                        <span>사무실 백색소음 (ASMR)</span>
+                        <label class="switch">
+                            <input type="checkbox" id="ambientToggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="volume-control">
+                        <span>볼륨</span>
+                        <input type="range" id="ambientVolume" min="0" max="1" step="0.05" value="0.3">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Column: Rage Keyboard Smasher -->
+            <section class="card glass-card highlighted-card" id="smasherSection">
+                <div class="card-header">
+                    <div class="card-icon">⌨️</div>
+                    <h2>분노의 샷건 타격 구역</h2>
+                </div>
+                <p class="card-desc">키보드를 마구 연타하세요! 칠 때마다 분노의 메시지가 화면에 대폭발합니다.</p>
+                
+                <div class="rage-meter-container">
+                    <div class="rage-label-row">
+                        <span>현재 분노 지수 (Rage Index)</span>
+                        <span id="ragePercent">0%</span>
+                    </div>
+                    <div class="rage-progress-bar">
+                        <div class="rage-progress-fill" id="rageFill"></div>
+                    </div>
+                </div>
+
+                <div class="smasher-wrapper">
+                    <!-- Typing target area -->
+                    <div class="smasher-target" id="smasherTarget" tabindex="0">
+                        <div class="smasher-placeholder" id="smasherPlaceholder">여기를 마우스로 클릭하고 키보드를 마구 두들기세요!!! (샷건 허용)</div>
+                        <div class="particle-container" id="particleContainer"></div>
+                    </div>
+                </div>
+
+                <div class="smasher-footer">
+                    <button class="action-btn text-neon-red" id="btnResetRage">분노 초기화</button>
+                    <span class="keyboard-hint">Tip: 한글/영문 상관없이 아무 키나 연속으로 입력하면 게이지가 폭발합니다.</span>
+                </div>
+            </section>
+
+            <!-- Right Column: Escape the Office Mini Game -->
+            <section class="card glass-card" id="gameSection">
+                <div class="card-header">
+                    <div class="card-icon">🎮</div>
+                    <h2>퇴근 탈출기 (Escape Office)</h2>
+                </div>
+                <p class="card-desc">밀려오는 업무와 잔소리를 피해 무사히 퇴근문(🚪)까지 탈출하세요!</p>
+                
+                <div class="game-wrapper">
+                    <!-- Canvas for Mini Game -->
+                    <canvas id="gameCanvas" width="400" height="350"></canvas>
+                    
+                    <div class="game-overlay" id="gameOverlay">
+                        <h3 id="overlayTitle">퇴근 탈출기</h3>
+                        <p id="overlayDesc">방향키(← →) 또는 화면의 버튼으로 캐릭터를 조작하여 다가오는 빨간색 업무 장애물을 피하고 커피(☕)와 퇴근문(🚪)을 획득해 탈출하세요!</p>
+                        <button class="game-start-btn" id="btnStartGame">게임 시작</button>
+                    </div>
+                </div>
+
+                <!-- Game Touch Controls for Accessibility/Mobile -->
+                <div class="game-controls">
+                    <button class="control-btn" id="btnMoveLeft">◀ LEFT</button>
+                    <button class="control-btn" id="btnMoveRight">RIGHT ▶</button>
+                </div>
+
+                <div class="game-stats">
+                    <div class="game-stat">
+                        <span class="game-stat-label">정신력 (Sanity)</span>
+                        <div class="game-sanity-bar">
+                            <div class="game-sanity-fill" id="gameSanityFill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="game-stat-row">
+                        <div>점수: <span id="gameScore" class="text-neon-yellow">0</span></div>
+                        <div>최고 기록: <span id="highScore" class="text-neon-blue">0</span></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER: Sarcastic closing and links -->
+        <footer class="app-footer">
+            <p>© 2026 주말출근 잔혹사 운영위원회. All rights reserved. (야근수당은 제대로 주냐?)</p>
+            <p class="sarcastic-disclaimer">주의: 본 사이트는 사용자의 멘탈 붕괴를 예방하기 위한 스트레스 해소용이며, 과도한 샷건으로 인한 키보드 파손은 책임지지 않습니다.</p>
+        </footer>
+    </div>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+</html>
